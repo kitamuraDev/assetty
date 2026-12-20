@@ -47,7 +47,7 @@ assets.get(
         .where(
           and(
             eq(monthlyAssets.userId, userId),
-            gte(monthlyAssets.date, sql`date(${base_date}, ${`-${months_ago - 1} months`}, 'start of month')`),
+            gte(monthlyAssets.date, sql`date(${base_date}, 'start of month', ${`-${months_ago - 1} months`})`),
             lte(monthlyAssets.date, sql`date(${base_date}, 'start of month')`),
             year_end_only ? eq(sql<string>`strftime('%m', ${monthlyAssets.date})`, '12') : undefined,
           ),
